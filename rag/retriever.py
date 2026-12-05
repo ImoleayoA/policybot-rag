@@ -21,7 +21,11 @@ class RetrievedChunk:
 
 class Retriever:
     def __init__(self) -> None:
-        meta = json.loads((INDEX_DIR / "meta.json").read_text(encoding="utf-8"))
+        meta_path = INDEX_DIR / "meta.json"
+        if not meta_path.exists():
+            from .ingest import build_index
+            build_index()
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
         self.model = SentenceTransformer(meta["embedding_model"])
         self.index = faiss.read_index(str(INDEX_DIR / "faiss.index"))
         self.chunks = json.loads((INDEX_DIR / "chunks.json").read_text(encoding="utf-8"))
