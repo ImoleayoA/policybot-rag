@@ -106,7 +106,7 @@ pip install -r requirements.txt
 
 python -m rag.ingest          # build the vector index (run once, or after editing data/docs/)
 python -m eval.evaluate        # optional: reproduce the metrics above
-streamlit run app.py           # launch the UI
+streamlit run deactivateapp.py           # launch the UI
 ```
 
 ## Project structure
